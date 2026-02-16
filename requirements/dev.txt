@@ -1,0 +1,24 @@
+# requirements/dev.txt — développement local
+-r api.txt
+
+# Airflow
+apache-airflow==2.9.2
+apache-airflow-providers-postgres==5.11.1
+
+# Kubeflow
+kfp==2.7.0
+
+# ML & monitoring
+pandas==2.2.2
+evidently==0.4.30
+feast==0.40.0
+optuna==3.6.1
+
+# Tests & qualité
+pytest==8.2.2
+pytest-cov==5.0.0
+pytest-asyncio==0.23.7
+httpx==0.27.0
+ruff==0.4.10
+mypy==1.10.0
+pre-commit==3.7.1

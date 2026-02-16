@@ -1,0 +1,29 @@
+# ── BUILD STAGE ───────────────────────────────────────────────────
+FROM python:3.11-slim AS builder
+
+WORKDIR /app
+COPY requirements/api.txt .
+RUN pip install --no-cache-dir --prefix=/install -r api.txt
+
+# ── RUNTIME STAGE ─────────────────────────────────────────────────
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copier les dépendances depuis le build stage
+COPY --from=builder /install /usr/local
+
+# Copier le code source
+COPY src/api/ ./src/api/
+
+# Utilisateur non-root pour la sécurité
+RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
+USER appuser
+
+EXPOSE 8000
+
+CMD ["gunicorn", "src.api.main:app", \
+     "--workers", "4", \
+     "--worker-class", "uvicorn.workers.UvicornWorker", \
+     "--bind", "0.0.0.0:8000", \
+     "--timeout", "60"]
